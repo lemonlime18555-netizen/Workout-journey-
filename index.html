@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily At-Home Workout Cycle & Points Hub</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #162032;
+      --muted: #5b687d;
+      --border: #dce3ee;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --shadow: 0 8px 24px rgba(22, 32, 50, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-width: 125px;
+    }
+
+    .stat-pill.points {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-pill.points .stat-label {
+      color: var(--blue);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .desc {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .progress-wrap {
+      margin-top: 8px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: #6d28d9;
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: #f8fafc;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Plan Selector */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .plan-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .plan-toggle input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+    }
+
+    .plan-toggle.blue.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .plan-toggle.green.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .plan-toggle.purple.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+    }
+
+    .plan-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .plan-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Timer */
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .timer-readout {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 96px;
+    }
+
+    /* Sections & Exercises */
+    .section-block {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block.blue {
+      border-left: 5px solid var(--blue);
+      background: #fcfdff;
+    }
+
+    .section-block.green {
+      border-left: 5px solid var(--green);
+      background: #fcfffd;
+    }
+
+    .section-block.purple {
+      border-left: 5px solid var(--purple);
+      background: #fdfcff;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eef2f6;
+      color: var(--text);
+    }
+
+    .section-block.blue .badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .section-block.green .badge {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .section-block.purple .badge {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .exercise-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exercise-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(240px, 1.35fr);
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid #e6ecf5;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .exercise-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .exercise-check input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      accent-color: var(--green);
+    }
+
+    .exercise-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .exercise-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .exercise-row.done .exercise-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .how-to {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .how-to strong {
+      color: var(--text);
+    }
+
+    /* Cycle Preview */
+    .cycle-preview {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .cycle-preview.open {
+      display: block;
+    }
+
+    /* Arcade & Shop Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .wheel-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: grid;
+      place-items: center;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 20px solid var(--rose);
+      z-index: 3;
+    }
+
+    .wheel {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 5px solid var(--text);
+      background: conic-gradient(
+        #2563eb 0deg 60deg,
+        #16a34a 60deg 120deg,
+        #7c3aed 120deg 180deg,
+        #d97706 180deg 240deg,
+        #0891b2 240deg 300deg,
+        #e11d48 300deg 360deg
+      );
+      transition: transform 3.1s cubic-bezier(0.17, 0.89, 0.24, 1);
+    }
+
+    .wheel-hub {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--text);
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .game-pad {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .target-btn {
+      width: 100%;
+      min-height: 105px;
+      font-size: 1rem;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+    }
+
+    .target-btn.ready {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .target-btn.waiting {
+      background: var(--amber-soft);
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .rewards-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .reward-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reward-cost {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+
+    .reward-title {
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .reward-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .ledger {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .ledger li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eef2f6;
+      font-size: 0.88rem;
+    }
+
+    .ledger li:last-child {
+      border-bottom: none;
+    }
+
+    .pos {
+      color: var(--green);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .neg {
+      color: var(--rose);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .small-muted {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .banner-msg {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #166534;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .banner-msg.show {
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .exercise-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Daily At-Home Workout Cycle & Points Hub</h1>
+        <p class="subtitle" id="dateSubtitle">Resets automatically every day • Check in with a parent, guardian, or doctor before starting a new routine.</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill points">
+          <div class="stat-label">Total Points</div>
+          <div class="stat-value" id="pointsDisplay">0 pts</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Day Streak</div>
+          <div class="stat-value" id="streakDisplay">0 days</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Today's Claim</div>
+          <div class="stat-value" id="claimStatusDisplay" style="font-size: 1rem; padding-top: 4px;">Unclaimed</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Plan Selector & Daily Progress -->
+    <section class="card">
+      <h2>1. Choose & Stack Your Plans</h2>
+      <p class="desc">Select one plan or stack multiple plans. Base daily reward is <strong>10 pts</strong>, plus <strong>+5 pts</strong> for each extra stacked plan (up to <strong>20 pts/day</strong>).</p>
+      <div class="plan-grid">
+        <label class="plan-toggle blue active" id="label-weightLoss">
+          <input type="checkbox" id="plan-weightLoss" checked />
+          <div>
+            <div class="plan-name">Weight Loss Cycle</div>
+            <div class="plan-sub">Rotating daily full-body strength, cardio, core & active recovery.</div>
+          </div>
+        </label>
+        <label class="plan-toggle green" id="label-stretches">
+          <input type="checkbox" id="plan-stretches" />
+          <div>
+            <div class="plan-name">Daily Stretches</div>
+            <div class="plan-sub">Full-body mobility and flexibility stretches to loosen tight muscles.</div>
+          </div>
+        </label>
+        <label class="plan-toggle purple" id="label-posture">
+          <input type="checkbox" id="plan-posture" />
+          <div>
+            <div class="plan-name">Core & Posture Bonus</div>
+            <div class="plan-sub">Extra core stability and upper-back alignment exercises.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">0 of 0 items checked</span>
+          <span id="rewardValueText">Daily Claim Value: 10 pts</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="btn-row">
+          <button type="button" class="btn-success" id="claimRewardBtn">Claim Daily Points</button>
+          <button type="button" class="btn-ghost btn-sm" id="resetChecklistBtn">Reset Today's Checks</button>
+          <button type="button" class="btn-ghost btn-sm" id="toggleCycleBtn">7-Day Cycle Preview</button>
+        </div>
+        <button type="button" class="btn-ghost btn-sm" id="resetAllStorageBtn">Reset All Saved Data</button>
+      </div>
+
+      <div class="banner-msg" id="claimBanner"></div>
+
+      <div class="cycle-preview" id="cyclePreview">
+        <strong>7-Day Rotation Guide:</strong><br />
+        • <strong>Days 1, 3, & 5:</strong> Full-Body Strength & Cardio (Squats, Sit-Ups, Push-Ups, Jumping Jacks, Plank Hold, Glute Bridges)<br />
+        • <strong>Days 2 & 4:</strong> Core & Energy (High Knees, Reverse Lunges, Sit-Ups, Dead Bugs / Bicycle Crunches, Mountain Climbers, Wall Sit)<br />
+        • <strong>Days 6 & 7:</strong> Active Recovery (Brisk walk, gentle yoga/stretching, or fun active hobby)
+      </div>
+    </section>
+
+    <!-- Workout / Stretch Timer -->
+    <section class="card">
+      <h2>2. Rest & Stretch Countdown Timer</h2>
+      <p class="desc">Use presets for timed holds, stretches, or rest breaks between circuit rounds.</p>
+      <div class="timer-box">
+        <div class="timer-readout" id="timerDisplay">00:30</div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost btn-sm timer-preset" data-sec="20">20s</button>
+          <button type="button" class="btn-ghost btn-sm timer-preset" data-sec="30">30s</button>
+          <button type="button" class="btn-ghost btn-sm timer-preset" data-sec="45">45s</button>
+          <button type="button" class="btn-ghost btn-sm timer-preset" data-sec="60">60s</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary btn-sm" id="timerStartPauseBtn">Start</button>
+          <button type="button" class="btn-ghost btn-sm" id="timerResetBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Checklist -->
+    <section class="card">
+      <h2>3. Today's Workout Checklist</h2>
+      <p class="desc">Check off each item as you go. Every exercise includes a clear how-to guide right next to it.</p>
+      <div id="checklistContainer"></div>
+    </section>
+
+    <!-- Points Arcade: Spin Wheel + Focus Challenge -->
+    <div class="grid-2">
+      <section class="card">
+        <h2>4. Daily Bonus Spin Wheel</h2>
+        <p class="desc">Spend <strong>10 pts</strong> for 1 daily spin and win <strong>5 to 30 pts</strong>.</p>
+        <div class="wheel-area">
+          <div class="wheel-stage">
+            <div class="pointer" aria-hidden="true"></div>
+            <div class="wheel" id="wheel" aria-hidden="true"></div>
+            <div class="wheel-hub">SPIN</div>
+          </div>
+          <div class="status-pill" id="wheelStatus">Ready for today's spin!</div>
+          <button type="button" class="btn-primary" id="spinBtn">Spin Wheel (10 pts)</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5. Quick Focus Challenge (+5 pts)</h2>
+        <p class="desc">Wait for <strong>GREEN</strong>, then tap in <strong>450 ms or less</strong> to earn <strong>+5 pts</strong> (up to 3 wins/day).</p>
+        <div class="game-pad">
+          <button type="button" class="target-btn" id="reflexBtn">Click "Start Round" Below to Begin</button>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn-purple" id="startRoundBtn">Start Round</button>
+          <span class="small-muted" id="reflexInfo">Wins today: 0 / 3</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Rewards Shop -->
+    <section class="card">
+      <h2>6. Rewards Shop</h2>
+      <p class="desc">Redeem your earned points for rewards (coordinate schedule swaps or non-food rewards with a parent or guardian).</p>
+      <div class="rewards-list" id="rewardsGrid"></div>
+    </section>
+
+    <!-- Points Ledger -->
+    <section class="card">
+      <h2>7. Points Activity Log</h2>
+      <p class="desc">Recent points earned and spent on this device.</p>
+      <ul class="ledger" id="ledgerList"></ul>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "daily_workout_cycle_points_hub_v1";
+
+      const WARMUP_ITEMS = [
+        {
+          id: "wu-1",
+          name: "Arm Circles & Shoulder Rolls",
+          meta: "30s forward, 30s backward",
+          howTo: "Stand tall with feet shoulder-width apart, draw smooth circles with arms out to the sides, then roll shoulders up, back, and down."
+        },
+        {
+          id: "wu-2",
+          name: "Marching in Place or Light Jumping Jacks",
+          meta: "2 minutes",
+          howTo: "Lift knees comfortably or step/jump feet out while raising arms overhead to gently warm up joints and raise heart rate."
+        }
+      ];
+
+      const COOLDOWN_ITEMS = [
+        {
+          id: "cd-1",
+          name: "Cool-Down Breath & Relax",
+          meta: "1–2 minutes",
+          howTo: "Stand or sit comfortably, inhale slowly through your nose for 4 seconds, and exhale smoothly for 4–6 seconds."
+        },
+        {
+          id: "cd-2",
+          name: "Drink a Full Glass of Water",
+          meta: "Daily hydration habit",
+          howTo: "Rehydrate after your session with a full glass of water."
+        }
+      ];
+
+      const WEIGHT_LOSS_CYCLES = [
+        {
+          dayType: "Days 1, 3, & 5 — Full-Body Strength & Cardio",
+          note: "Repeat circuit 2–3 times, resting 45–60s between rounds.",
+          items: [
+            {
+              id: "wl-sq",
+              name: "Bodyweight Squats",
+              meta: "12 reps",
+              howTo: "Feet hip- to shoulder-width apart, push hips back and bend knees as if sitting in a chair, keep chest lifted, then press through heels to stand."
+            },
+            {
+              id: "wl-su",
+              name: "Bodyweight Sit-Ups",
+              meta: "10–15 reps",
+              howTo: "Lie on your back with knees bent and feet flat, cross arms over chest or lightly touch temples, brace core, and curl torso up smoothly."
+            },
+            {
+              id: "wl-pu",
+              name: "Push-Ups (Incline, Knee, or Standard)",
+              meta: "8–10 reps",
+              howTo: "Hands slightly wider than shoulders in a straight line from head to knees/heels; lower chest toward floor with elbows at ~45 degrees and push back up."
+            },
+            {
+              id: "wl-jj",
+              name: "Jumping Jacks (or Step-Jacks)",
+              meta: "30 seconds",
+              howTo: "Jump or step one foot out at a time while swinging arms overhead, keeping landings soft on the balls of your feet."
+            },
+            {
+              id: "wl-pl",
+              name: "Plank Hold",
+              meta: "20–30 seconds",
+              howTo: "Support weight on forearms or hands with elbows under shoulders, tighten abs and glutes, and keep body straight without sagging hips."
+            },
+            {
+              id: "wl-gb",
+              name: "Glute Bridges",
+              meta: "12 reps",
+              howTo: "Lie on your back with knees bent and feet flat; squeeze glutes to lift hips until knees, hips, and shoulders form a straight line, then lower slowly."
+            }
+          ]
+        },
+        {
+          dayType: "Days 2 & 4 — Core & Energy",
+          note: "Repeat circuit 2–3 times, resting 30–45s between rounds.",
+          items: [
+            {
+              id: "wl-hk",
+              name: "High Knees (or Fast Marching)",
+              meta: "30 seconds",
+              howTo: "Drive knees up toward hip height with opposite arm swinging forward, staying light on your feet."
+            },
+            {
+              id: "wl-rl",
+              name: "Reverse Lunges",
+              meta: "8 reps per leg",
+              howTo: "Step one foot backward and lower both knees toward ~90 degrees with front knee tracking over mid-foot, then push back to start."
+            },
+            {
+              id: "wl-su2",
+              name: "Sit-Ups",
+              meta: "10–15 reps",
+              howTo: "Lie on your back with knees bent and feet anchored or flat; engage abs to lift shoulder blades and torso up without yanking your neck."
+            },
+            {
+              id: "wl-db",
+              name: "Dead Bugs or Bicycle Crunches",
+              meta: "10 reps per side",
+              howTo: "Keep lower back pressed gently against the floor; extend opposite arm and leg smoothly (Dead Bug) or rotate ribs toward opposite knee (Bicycle)."
+            },
+            {
+              id: "wl-mc",
+              name: "Mountain Climbers",
+              meta: "20 seconds (slow & controlled)",
+              howTo: "Start in a high plank with shoulders stacked over wrists and bring one knee forward at a time under your chest while keeping hips steady."
+            },
+            {
+              id: "wl-ws",
+              name: "Wall Sit",
+              meta: "20–30 seconds",
+              howTo: "Slide your back down a wall until thighs are parallel to the floor (or as low as comfortable), shins vertical, and weight evenly through feet."
+            }
+          ]
+        },
+        {
+          dayType: "Days 6 & 7 — Active Recovery",
+          note: "Pick one low-impact option to recharge.",
+          items: [
+            {
+              id: "wl-ar1",
+              name: "Brisk Walk Outside",
+              meta: "20–30 minutes",
+              howTo: "Walk at a comfortable, brisk pace swinging your arms naturally and breathing steadily."
+            },
+            {
+              id: "wl-ar2",
+              name: "Gentle Yoga or Full-Body Mobility",
+              meta: "15 minutes",
+              howTo: "Move slowly through gentle stretches and breathing poses without forcing any position."
+            },
+            {
+              id: "wl-ar3",
+              name: "Fun Active Hobby",
+              meta: "15–30 minutes",
+              howTo: "Enjoy dancing, shooting hoops, riding a bike, or another light active hobby you like."
+            }
+          ]
+        }
+      ];
+
+      const STRETCH_ITEMS = [
+        {
+          id: "st-1",
+          name: "Standing Quad Stretch",
+          meta: "20–30s per leg",
+          howTo: "Hold a wall or chair for balance, pull one heel gently toward your glutes, and keep knees close together with hips level."
+        },
+        {
+          id: "st-2",
+          name: "Seated or Standing Hamstring Stretch",
+          meta: "20–30s per leg",
+          howTo: "Extend one leg forward with heel lightly on the floor and hinge forward from the hips with a flat back until you feel a gentle stretch behind the thigh."
+        },
+        {
+          id: "st-3",
+          name: "Chest & Shoulder Opener",
+          meta: "20–30 seconds",
+          howTo: "Clasp hands behind your back or place forearms on a doorway, gently opening the chest and relaxing shoulders away from ears."
+        },
+        {
+          id: "st-4",
+          name: "Cat-Cow Spine Stretch",
+          meta: "6–8 slow breaths",
+          howTo: "On hands and knees, arch your back and lift chest/tailbone on an inhale, then round your spine toward the ceiling and tuck chin on an exhale."
+        }
+      ];
+
+      const POSTURE_ITEMS = [
+        {
+          id: "po-1",
+          name: "Bodyweight Sit-Ups (Controlled Tempo)",
+          meta: "10 reps",
+          howTo: "Curl up smoothly using abdominal control and lower back down slowly—avoiding rounding excessively at the top."
+        },
+        {
+          id: "po-2",
+          name: "Superman / Back Extension Hold",
+          meta: "3 x 15–20 seconds",
+          howTo: "Lie face down with arms extended forward; gently lift chest, arms, and thighs a few inches off the floor while keeping neck neutral."
+        },
+        {
+          id: "po-3",
+          name: "Scapular Squeezes",
+          meta: "12 reps (hold 2s)",
+          howTo: "Sit or stand tall with arms at sides; draw shoulder blades gently back and slightly down as if holding a pencil between them."
+        }
+      ];
+
+      const REWARDS = [
+        {
+          id: "playlist",
+          title: "Evening Playlist or Show Pick",
+          cost: 30,
+          note: "Choose the music playlist or show/movie for the evening."
+        },
+        {
+          id: "active-swap",
+          title: "Fun Active Hobby Swap",
+          cost: 50,
+          note: "Swap a routine workout day for dancing, hoops, bike ride, or walk."
+        },
+        {
+          id: "rest-pass",
+          title: "Rest & Recharge Pass",
+          cost: 70,
+          note: "Take an extra rest day or enjoy a favorite healthy snack/smoothie."
+        },
+        {
+          id: "gear-treat",
+          title: "Gear or Book Reward",
+          cost: 150,
+          note: "Plan a small non-food reward (like socks, water bottle, or book) with an adult."
+        }
+      ];
+
+      const WHEEL_SLICES = [
+        { label: "15 pts", points: 15, centerDeg: 30 },
+        { label: "5 pts", points: 5, centerDeg: 90 },
+        { label: "25 pts", points: 25, centerDeg: 150 },
+        { label: "10 pts", points: 10, centerDeg: 210 },
+        { label: "20 pts", points: 20, centerDeg: 270 },
+        { label: "30 pts", points: 30, centerDeg: 330 }
+      ];
+
+      function getTodayStr() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function getDayOfYearIndex() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now - start;
+        const oneDay = 1000 * 60 * 60 * 24;
+        const dayNum = Math.floor(diff / oneDay);
+        // 7-day cycle: 0,1,2 -> Days 1,3,5 Strength; 3,4 -> Days 2,4 Core; 5,6 -> Days 6,7 Recovery
+        const mod7 = dayNum % 7;
+        if (mod7 === 0 || mod7 === 2 || mod7 === 4) return 0;
+        if (mod7 === 1 || mod7 === 3) return 1;
+        return 2;
+      }
+
+      function getYesterdayStr() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function defaultState() {
+        return {
+          date: getTodayStr(),
+          points: 0,
+          streak: 0,
+          lastClaimDate: "",
+          checkedIds: [],
+          plans: {
+            weightLoss: true,
+            stretches: false,
+            posture: false
+          },
+          lastSpinDate: "",
+          reflexDate: getTodayStr(),
+          reflexWinsToday: 0,
+          history: []
+        };
+      }
+
+      function loadState() {
+        const today = getTodayStr();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+
+          const state = {
+            date: typeof parsed.date === "string" ? parsed.date : today,
+            points: typeof parsed.points === "number" ? parsed.points : 0,
+            streak: typeof parsed.streak === "number" ? parsed.streak : 0,
+            lastClaimDate: typeof parsed.lastClaimDate === "string" ? parsed.lastClaimDate : "",
+            checkedIds: Array.isArray(parsed.checkedIds) ? parsed.checkedIds : [],
+            plans: {
+              weightLoss: parsed.plans && typeof parsed.plans.weightLoss === "boolean" ? parsed.plans.weightLoss : true,
+              stretches: parsed.plans && typeof parsed.plans.stretches === "boolean" ? parsed.plans.stretches : false,
+              posture: parsed.plans && typeof parsed.plans.posture === "boolean" ? parsed.plans.posture : false
+            },
+            lastSpinDate: typeof parsed.lastSpinDate === "string" ? parsed.lastSpinDate : "",
+            reflexDate: typeof parsed.reflexDate === "string" ? parsed.reflexDate : today,
+            reflexWinsToday: typeof parsed.reflexWinsToday === "number" ? parsed.reflexWinsToday : 0,
+            history: Array.isArray(parsed.history) ? parsed.history.slice(0, 50) : []
+          };
+
+          if (state.date !== today) {
+            state.date = today;
+            state.checkedIds = [];
+          }
+          if (state.reflexDate !== today) {
+            state.reflexDate = today;
+            state.reflexWinsToday = 0;
+          }
+          if (state.lastClaimDate !== today && state.lastClaimDate !== getYesterdayStr()) {
+            state.streak = 0;
+          }
+
+          return state;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      let state = loadState();
+
+      function addHistory(label, delta) {
+        state.history.unshift({
+          id: Date.now() + Math.random(),
+          label,
+          delta,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        state.history = state.history.slice(0, 50);
+      }
+
+      function getActivePlansCount() {
+        return ["weightLoss", "stretches", "posture"].filter((k) => state.plans[k]).length;
+      }
+
+      function getDailyPointsReward() {
+        const count = getActivePlansCount();
+        if (count === 0) return 0;
+        return 10 + (count - 1) * 5;
+      }
+
+      function buildSections() {
+        const sections = [
+          {
+            key: "warmup",
+            color: "",
+            title: "Warm-Up",
+            badge: "3–5 mins",
+            items: WARMUP_ITEMS
+          }
+        ];
+
+        if (state.plans.weightLoss) {
+          const cycle = WEIGHT_LOSS_CYCLES[getDayOfYearIndex()];
+          sections.push({
+            key: "weightLoss",
+            color: "blue",
+            title: `Weight Loss Cycle — ${cycle.dayType}`,
+            badge: cycle.note,
+            items: cycle.items
+          });
+        }
+
+        if (state.plans.stretches) {
+          sections.push({
+            key: "stretches",
+            color: "green",
+            title: "Daily Stretches",
+            badge: "Flexibility & Mobility",
+            items: STRETCH_ITEMS
+          });
+        }
+
+        if (state.plans.posture) {
+          sections.push({
+            key: "posture",
+            color: "purple",
+            title: "Core & Posture Bonus",
+            badge: "Alignment & Core",
+            items: POSTURE_ITEMS
+          });
+        }
+
+        sections.push({
+          key: "cooldown",
+          color: "",
+          title: "Cool-Down & Daily Habit",
+          badge: "Wrap-up",
+          items: COOLDOWN_ITEMS
+        });
+
+        return sections;
+      }
+
+      const pointsDisplay = document.getElementById("pointsDisplay");
+      const streakDisplay = document.getElementById("streakDisplay");
+      const claimStatusDisplay = document.getElementById("claimStatusDisplay");
+      const dateSubtitle = document.getElementById("dateSubtitle");
+      const checklistContainer = document.getElementById("checklistContainer");
+      const progressText = document.getElementById("progressText");
+      const progressFill = document.getElementById("progressFill");
+      const rewardValueText = document.getElementById("rewardValueText");
+      const claimRewardBtn = document.getElementById("claimRewardBtn");
+      const claimBanner = document.getElementById("claimBanner");
+      const resetChecklistBtn = document.getElementById("resetChecklistBtn");
+      const toggleCycleBtn = document.getElementById("toggleCycleBtn");
+      const cyclePreview = document.getElementById("cyclePreview");
+      const resetAllStorageBtn = document.getElementById("resetAllStorageBtn");
+
+      const planCheckboxes = {
+        weightLoss: document.getElementById("plan-weightLoss"),
+        stretches: document.getElementById("plan-stretches"),
+        posture: document.getElementById("plan-posture")
+      };
+
+      const planLabels = {
+        weightLoss: document.getElementById("label-weightLoss"),
+        stretches: document.getElementById("label-stretches"),
+        posture: document.getElementById("label-posture")
+      };
+
+      function renderChecklistAndStats() {
+        const today = getTodayStr();
+        if (state.date !== today) {
+          state.date = today;
+          state.checkedIds = [];
+          saveState();
+        }
+
+        dateSubtitle.textContent = `Today: ${new Date().toLocaleDateString([], { weekday: "long", month: "short", day: "numeric", year: "numeric" })} • Auto-resets daily.`;
+
+        ["weightLoss", "stretches", "posture"].forEach((k) => {
+          planCheckboxes[k].checked = state.plans[k];
+          planLabels[k].classList.toggle("active", state.plans[k]);
+        });
+
+        const sections = buildSections();
+        const allItems = sections.flatMap((s) => s.items);
+        const validIds = new Set(allItems.map((i) => i.id));
+        state.checkedIds = state.checkedIds.filter((id) => validIds.has(id));
+
+        checklistContainer.innerHTML = "";
+        sections.forEach((sec) => {
+          const block = document.createElement("div");
+          block.className = `section-block ${sec.color}`.trim();
+
+          const header = document.createElement("div");
+          header.className = "section-header";
+
+          const h3 = document.createElement("h3");
+          h3.className = "section-title";
+          h3.textContent = sec.title;
+
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = sec.badge;
+
+          header.appendChild(h3);
+          header.appendChild(badge);
+          block.appendChild(header);
+
+          const ul = document.createElement("ul");
+          ul.className = "exercise-list";
+
+          sec.items.forEach((item) => {
+            const isChecked = state.checkedIds.includes(item.id);
+            const li = document.createElement("li");
+            li.className = `exercise-row ${isChecked ? "done" : ""}`.trim();
+
+            const checkLabel = document.createElement("label");
+            checkLabel.className = "exercise-check";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = isChecked;
+            cb.addEventListener("change", () => {
+              if (cb.checked) {
+                if (!state.checkedIds.includes(item.id)) state.checkedIds.push(item.id);
+              } else {
+                state.checkedIds = state.checkedIds.filter((x) => x !== item.id);
+              }
+              saveState();
+              renderChecklistAndStats();
+            });
+
+            const textWrap = document.createElement("div");
+            const nameDiv = document.createElement("div");
+            nameDiv.className = "exercise-name";
+            nameDiv.textContent = item.name;
+
+            const metaDiv = document.createElement("div");
+            metaDiv.className = "exercise-meta";
+            metaDiv.textContent = item.meta;
+
+            textWrap.appendChild(nameDiv);
+            textWrap.appendChild(metaDiv);
+
+            checkLabel.appendChild(cb);
+            checkLabel.appendChild(textWrap);
+
+            const howToDiv = document.createElement("div");
+            howToDiv.className = "how-to";
+            howToDiv.innerHTML = `<strong>How to do it:</strong> ${item.howTo}`;
+
+            li.appendChild(checkLabel);
+            li.appendChild(howToDiv);
+            ul.appendChild(li);
+          });
+
+          block.appendChild(ul);
+          checklistContainer.appendChild(block);
+        });
+
+        const totalCount = allItems.length;
+        const doneCount = state.checkedIds.length;
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+        progressText.textContent = `${doneCount} of ${totalCount} items checked (${pct}%)`;
+        progressFill.style.width = `${pct}%`;
+
+        const rewardPts = getDailyPointsReward();
+        const stackedCount = getActivePlansCount();
+        rewardValueText.textContent = stackedCount > 0
+          ? `Daily Claim Value: ${rewardPts} pts (${stackedCount} plan${stackedCount > 1 ? "s" : ""} active)`
+          : "Select at least 1 plan to earn daily points";
+
+        const claimedToday = state.lastClaimDate === today;
+        pointsDisplay.textContent = `${state.points} pts`;
+        streakDisplay.textContent = `${state.streak} ${state.streak === 1 ? "day" : "days"}`;
+        claimStatusDisplay.textContent = claimedToday ? "Claimed Today" : "Unclaimed";
+
+        claimRewardBtn.disabled = claimedToday || rewardPts === 0 || totalCount === 0;
+        claimRewardBtn.textContent = claimedToday
+          ? "Already Claimed Today"
+          : `Claim Daily Points (+${rewardPts} pts)`;
+      }
+
+      ["weightLoss", "stretches", "posture"].forEach((key) => {
+        planCheckboxes[key].addEventListener("change", () => {
+          state.plans[key] = planCheckboxes[key].checked;
+          saveState();
+          renderChecklistAndStats();
+        });
+      });
+
+      claimRewardBtn.addEventListener("click", () => {
+        const today = getTodayStr();
+        const pts = getDailyPointsReward();
+        if (state.lastClaimDate === today || pts <= 0) return;
+
+        state.points += pts;
+        state.streak = state.lastClaimDate === getYesterdayStr() ? state.streak + 1 : 1;
+        state.lastClaimDate = today;
+        addHistory(`Daily workout claim (${getActivePlansCount()} plan${getActivePlansCount() > 1 ? "s" : ""})`, pts);
+        saveState();
+
+        claimBanner.textContent = `Nice work! You claimed +${pts} pts and your streak is now ${state.streak} day${state.streak === 1 ? "" : "s"}.`;
+        claimBanner.classList.add("show");
+
+        renderChecklistAndStats();
+        renderArcadeAndShop();
+      });
+
+      resetChecklistBtn.addEventListener("click", () => {
+        state.checkedIds = [];
+        claimBanner.classList.remove("show");
+        saveState();
+        renderChecklistAndStats();
+      });
+
+      toggleCycleBtn.addEventListener("click", () => {
+        cyclePreview.classList.toggle("open");
+      });
+
+      // Timer logic
+      let timerSeconds = 30;
+      let timerRemaining = 30;
+      let timerInterval = null;
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerStartPauseBtn = document.getElementById("timerStartPauseBtn");
+      const timerResetBtn = document.getElementById("timerResetBtn");
+
+      function formatSec(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function updateTimerDisplay() {
+        timerDisplay.textContent = formatSec(timerRemaining);
+      }
+
+      function stopTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerStartPauseBtn.textContent = "Start";
+      }
+
+      document.querySelectorAll(".timer-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopTimer();
+          timerSeconds = Number(btn.getAttribute("data-sec")) || 30;
+          timerRemaining = timerSeconds;
+          updateTimerDisplay();
+        });
+      });
+
+      timerStartPauseBtn.addEventListener("click", () => {
+        if (timerInterval) {
+          stopTimer();
+          return;
+        }
+        if (timerRemaining <= 0) timerRemaining = timerSeconds;
+        timerStartPauseBtn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          timerRemaining -= 1;
+          updateTimerDisplay();
+          if (timerRemaining <= 0) {
+            stopTimer();
+            timerRemaining = 0;
+            updateTimerDisplay();
+          }
+        }, 1000);
+      });
+
+      timerResetBtn.addEventListener("click", () => {
+        stopTimer();
+        timerRemaining = timerSeconds;
+        updateTimerDisplay();
+      });
+
+      // Spin Wheel & Focus Game & Rewards Shop & Ledger
+      const wheelEl = document.getElementById("wheel");
+      const wheelStatus = document.getElementById("wheelStatus");
+      const spinBtn = document.getElementById("spinBtn");
+      const reflexBtn = document.getElementById("reflexBtn");
+      const startRoundBtn = document.getElementById("startRoundBtn");
+      const reflexInfo = document.getElementById("reflexInfo");
+      const rewardsGrid = document.getElementById("rewardsGrid");
+      const ledgerList = document.getElementById("ledgerList");
+
+      let wheelRotation = 0;
+      let isSpinning = false;
+      let reflexPhase = "idle";
+      let reflexWaitTimer = null;
+      let reflexReadyAt = 0;
+
+      function renderArcadeAndShop() {
+        const today = getTodayStr();
+        if (state.reflexDate !== today) {
+          state.reflexDate = today;
+          state.reflexWinsToday = 0;
+        }
+
+        pointsDisplay.textContent = `${state.points} pts`;
+
+        const spunToday = state.lastSpinDate === today;
+        spinBtn.disabled = isSpinning || spunToday || state.points < 10;
+        if (!isSpinning) {
+          if (spunToday) wheelStatus.textContent = "Spin used today — back tomorrow!";
+          else if (state.points < 10) wheelStatus.textContent = "Need 10 pts to spin.";
+          else wheelStatus.textContent = "Ready for today's spin!";
+        }
+
+        reflexInfo.textContent = `Wins today: ${state.reflexWinsToday} / 3`;
+
+        rewardsGrid.innerHTML = "";
+        REWARDS.forEach((r) => {
+          const card = document.createElement("div");
+          card.className = "reward-item";
+
+          const top = document.createElement("div");
+          const cost = document.createElement("span");
+          cost.className = "reward-cost";
+          cost.textContent = `${r.cost} pts`;
+
+          const title = document.createElement("div");
+          title.className = "reward-title";
+          title.textContent = r.title;
+
+          const note = document.createElement("p");
+          note.className = "reward-note";
+          note.textContent = r.note;
+
+          top.appendChild(cost);
+          top.appendChild(title);
+          top.appendChild(note);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-primary btn-sm";
+          btn.disabled = state.points < r.cost || isSpinning;
+          btn.textContent = state.points >= r.cost ? "Redeem Reward" : `Need ${r.cost - state.points} more pts`;
+          btn.addEventListener("click", () => {
+            if (state.points < r.cost) return;
+            state.points -= r.cost;
+            addHistory(`Redeemed: ${r.title}`, -r.cost);
+            saveState();
+            renderArcadeAndShop();
+          });
+
+          card.appendChild(top);
+          card.appendChild(btn);
+          rewardsGrid.appendChild(card);
+        });
+
+        ledgerList.innerHTML = "";
+        if (state.history.length === 0) {
+          const empty = document.createElement("li");
+          empty.innerHTML = `<span class="small-muted">No points activity yet.</span><span></span>`;
+          ledgerList.appendChild(empty);
+        } else {
+          state.history.forEach((entry) => {
+            const li = document.createElement("li");
+            const left = document.createElement("div");
+            left.innerHTML = `<div>${entry.label}</div><div class="small-muted">${entry.time}</div>`;
+            const right = document.createElement("span");
+            right.className = entry.delta >= 0 ? "pos" : "neg";
+            right.textContent = `${entry.delta >= 0 ? "+" : ""}${entry.delta} pts`;
+            li.appendChild(left);
+            li.appendChild(right);
+            ledgerList.appendChild(li);
+          });
+        }
+      }
+
+      spinBtn.addEventListener("click", () => {
+        const today = getTodayStr();
+        if (isSpinning || state.lastSpinDate === today || state.points < 10) return;
+
+        isSpinning = true;
+        state.points -= 10;
+        state.lastSpinDate = today;
+        addHistory("Spin Wheel entry", -10);
+        saveState();
+        renderArcadeAndShop();
+
+        const slice = WHEEL_SLICES[Math.floor(Math.random() * WHEEL_SLICES.length)];
+        const currentMod = ((wheelRotation % 360) + 360) % 360;
+        const desiredMod = (360 - slice.centerDeg) % 360;
+        let delta = desiredMod - currentMod;
+        if (delta < 0) delta += 360;
+        wheelRotation += 360 * 5 + delta;
+        wheelEl.style.transform = `rotate(${wheelRotation}deg)`;
+        wheelStatus.textContent = "Spinning...";
+
+        setTimeout(() => {
+          state.points += slice.points;
+          addHistory(`Spin Wheel win (${slice.label})`, slice.points);
+          saveState();
+          isSpinning = false;
+          wheelStatus.textContent = `You won +${slice.points} pts!`;
+          renderArcadeAndShop();
+        }, 3150);
+      });
+
+      startRoundBtn.addEventListener("click", () => {
+        clearTimeout(reflexWaitTimer);
+        const today = getTodayStr();
+        if (state.reflexDate !== today) {
+          state.reflexDate = today;
+          state.reflexWinsToday = 0;
+        }
+        if (state.reflexWinsToday >= 3) {
+          reflexPhase = "idle";
+          reflexBtn.className = "target-btn";
+          reflexBtn.textContent = "3/3 wins reached today. Come back tomorrow!";
+          return;
+        }
+
+        reflexPhase = "waiting";
+        reflexBtn.className = "target-btn waiting";
+        reflexBtn.textContent = "Wait for GREEN... hold off!";
+
+        const delay = 1100 + Math.floor(Math.random() * 1800);
+        reflexWaitTimer = setTimeout(() => {
+          reflexPhase = "ready";
+          reflexReadyAt = performance.now();
+          reflexBtn.className = "target-btn ready";
+          reflexBtn.textContent = "GREEN! TAP NOW!";
+        }, delay);
+      });
+
+      reflexBtn.addEventListener("click", () => {
+        if (reflexPhase === "waiting") {
+          clearTimeout(reflexWaitTimer);
+          reflexPhase = "idle";
+          reflexBtn.className = "target-btn";
+          reflexBtn.textContent = "Too soon! Click Start Round to try again.";
+        } else if (reflexPhase === "ready") {
+          const ms = Math.round(performance.now() - reflexReadyAt);
+          reflexPhase = "idle";
+          reflexBtn.className = "target-btn";
+          if (ms <= 450 && state.reflexWinsToday < 3) {
+            state.reflexWinsToday += 1;
+            state.points += 5;
+            addHistory(`Focus Challenge (${ms} ms)`, 5);
+            saveState();
+            reflexBtn.textContent = `${ms} ms — Earned +5 pts!`;
+          } else {
+            reflexBtn.textContent = `${ms} ms — Need 450 ms or under. Try again!`;
+          }
+          renderArcadeAndShop();
+        }
+      });
+
+      resetAllStorageBtn.addEventListener("click", () => {
+        clearTimeout(reflexWaitTimer);
+        stopTimer();
+        reflexPhase = "idle";
+        reflexBtn.className = "target-btn";
+        reflexBtn.textContent = 'Click "Start Round" Below to Begin';
+        timerSeconds = 30;
+        timerRemaining = 30;
+        updateTimerDisplay();
+        claimBanner.classList.remove("show");
+        state = defaultState();
+        saveState();
+        renderChecklistAndStats();
+        renderArcadeAndShop();
+      });
+
+      updateTimerDisplay();
+      renderChecklistAndStats();
+      renderArcadeAndShop();
+    })();
+  </script>
+</body>
+</html>
