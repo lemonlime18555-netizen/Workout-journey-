@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily At-Home Workout Cycle</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #162032;
+      --muted: #5b687d;
+      --border: #dce3ee;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 8px 24px rgba(22, 32, 50, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 130px;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .desc {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: #f8fafc;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .plan-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .plan-toggle input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+    }
+
+    .plan-toggle.blue.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .plan-toggle.green.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .plan-toggle.purple.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+    }
+
+    .plan-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .plan-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .timer-readout {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 96px;
+    }
+
+    .section-block {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-block.blue {
+      border-left: 5px solid var(--blue);
+      background: #fcfdff;
+    }
+
+    .section-block.green {
+      border-left: 5px solid var(--green);
+      background: #fcfffd;
+    }
+
+    .section-block.purple {
+      border-left: 5px solid var(--purple);
+      background: #fdfcff;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eef2f6;
+      color: var(--text);
+    }
+
+    .section-block.blue .badge {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .section-block.green .badge {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .section-block.purple .badge {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .exercise-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exercise-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(240px, 1.35fr);
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid #e6ecf5;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .exercise-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .exercise-check input {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      accent-color: var(--green);
+    }
+
+    .exercise-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .exercise-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .exercise-row.done .exercise-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .how-to {
+      font-size: 0.85rem;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .how-to strong {
+      color: var(--text);
+    }
+
+    .cycle-preview {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .cycle-preview.open {
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .exercise-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Daily At-Home Workout Cycle</h1>
+        <p class="subtitle" id="dateSubtitle">Resets automatically every day • Check in with a parent, guardian, or doctor before starting a new routine.</p>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-label">Active Streak</div>
+        <div class="stat-value" id="streakDisplay">0 days</div>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Choose & Stack Your Plans</h2>
+      <p class="desc">Select one plan or check multiple boxes to stack plans together for today's routine.</p>
+      <div class="plan-grid">
+        <label class="plan-toggle blue active" id="label-weightLoss">
+          <input type="checkbox" id="plan-weightLoss" checked />
+          <div>
+            <div class="plan-name">Weight Loss Cycle</div>
+            <div class="plan-sub">Rotating daily full-body strength, cardio, core & active recovery.</div>
+          </div>
+        </label>
+        <label class="plan-toggle green" id="label-stretches">
+          <input type="checkbox" id="plan-stretches" />
+          <div>
+            <div class="plan-name">Daily Stretches</div>
+            <div class="plan-sub">Full-body mobility and flexibility stretches to loosen tight muscles.</div>
+          </div>
+        </label>
+        <label class="plan-toggle purple" id="label-posture">
+          <input type="checkbox" id="plan-posture" />
+          <div>
+            <div class="plan-name">Core & Posture Bonus</div>
+            <div class="plan-sub">Extra core stability and upper-back alignment exercises.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">0 of 0 items checked</span>
+          <span id="activePlanCountText">1 plan active</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="btn-row">
+          <button type="button" class="btn-ghost btn-sm" id="resetChecklistBtn">Reset Today's Checks</button>
+          <button type="button" class="btn-ghost btn-sm" id="toggleCycleBtn">7-Day Cycle Preview</button>
+        </div>
+        <button type="button" class="btn-ghost btn-sm" id="resetAllStorageBtn">Reset All Saved Data</button>
+      </div>
+
+      <div class="cycle-preview" id="cyclePreview">
+        <strong>7-Day Rotation Guide:</strong><br />
+        • <strong>Days 1, 3, & 5:</strong> Full-Body Strength & Cardio (Squats, Sit-Ups, Push-Ups, Jumping Jacks, Plank Hold, Glute Bridges)<br />
+        • <strong>Days 2 & 4:</strong> Core & Energy (High Knees, Reverse Lunges, Sit-Ups, Dead Bugs / Bicycle Crunches, Mountain Climbers, Wall Sit)<br />
+        • <strong>Days 6 & 7:</strong> Active Recovery (Brisk walk, gentle yoga/stretching, or fun active hobby)
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Rest & Stretch Countdown Timer</h2>
+      <p class="desc">Use presets for timed holds, stretches, or rest breaks between circuit rounds.</p>
+      <div class="timer-box">
+        <div class="timer-readout" id="timerDisplay">00:30</div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost btn-sm timer-preset" data-sec="20">20s</button>
+          <button type="button" class="btn-ghost btn-sm timer-preset" data-sec="30">30s</button>
+          <button type="button" class="btn-ghost btn-sm timer-preset" data-sec="45">45s</button>
+          <button type="button" class="btn-ghost btn-sm timer-preset" data-sec="60">60s</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary btn-sm" id="timerStartPauseBtn">Start</button>
+          <button type="button" class="btn-ghost btn-sm" id="timerResetBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Today's Workout Checklist</h2>
+      <p class="desc">Check off each item as you go. Every exercise includes a how-to guide right next to it.</p>
+      <div id="checklistContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "daily_workout_cycle_no_points_v1";
+
+      const WARMUP_ITEMS = [
+        {
+          id: "wu-1",
+          name: "Arm Circles & Shoulder Rolls",
+          meta: "30s forward, 30s backward",
+          howTo: "Stand tall with feet shoulder-width apart, draw smooth circles with arms out to the sides, then roll shoulders up, back, and down."
+        },
+        {
+          id: "wu-2",
+          name: "Marching in Place or Light Jumping Jacks",
+          meta: "2 minutes",
+          howTo: "Lift knees comfortably or step/jump feet out while raising arms overhead to gently warm up joints and raise heart rate."
+        }
+      ];
+
+      const COOLDOWN_ITEMS = [
+        {
+          id: "cd-1",
+          name: "Cool-Down Breath & Relax",
+          meta: "1–2 minutes",
+          howTo: "Stand or sit comfortably, inhale slowly through your nose for 4 seconds, and exhale smoothly for 4–6 seconds."
+        },
+        {
+          id: "cd-2",
+          name: "Drink a Full Glass of Water",
+          meta: "Daily hydration habit",
+          howTo: "Rehydrate after your session with a full glass of water."
+        }
+      ];
+
+      const WEIGHT_LOSS_CYCLES = [
+        {
+          dayType: "Days 1, 3, & 5 — Full-Body Strength & Cardio",
+          note: "Repeat circuit 2–3 times, resting 45–60s between rounds.",
+          items: [
+            {
+              id: "wl-sq",
+              name: "Bodyweight Squats",
+              meta: "12 reps",
+              howTo: "Feet hip- to shoulder-width apart, push hips back and bend knees as if sitting in a chair, keep chest lifted, then press through heels to stand."
+            },
+            {
+              id: "wl-su",
+              name: "Bodyweight Sit-Ups",
+              meta: "10–15 reps",
+              howTo: "Lie on your back with knees bent and feet flat, cross arms over chest or lightly touch temples, brace core, and curl torso up smoothly."
+            },
+            {
+              id: "wl-pu",
+              name: "Push-Ups (Incline, Knee, or Standard)",
+              meta: "8–10 reps",
+              howTo: "Hands slightly wider than shoulders in a straight line from head to knees/heels; lower chest toward floor with elbows at ~45 degrees and push back up."
+            },
+            {
+              id: "wl-jj",
+              name: "Jumping Jacks (or Step-Jacks)",
+              meta: "30 seconds",
+              howTo: "Jump or step one foot out at a time while swinging arms overhead, keeping landings soft on the balls of your feet."
+            },
+            {
+              id: "wl-pl",
+              name: "Plank Hold",
+              meta: "20–30 seconds",
+              howTo: "Support weight on forearms or hands with elbows under shoulders, tighten abs and glutes, and keep body straight without sagging hips."
+            },
+            {
+              id: "wl-gb",
+              name: "Glute Bridges",
+              meta: "12 reps",
+              howTo: "Lie on your back with knees bent and feet flat; squeeze glutes to lift hips until knees, hips, and shoulders form a straight line, then lower slowly."
+            }
+          ]
+        },
+        {
+          dayType: "Days 2 & 4 — Core & Energy",
+          note: "Repeat circuit 2–3 times, resting 30–45s between rounds.",
+          items: [
+            {
+              id: "wl-hk",
+              name: "High Knees (or Fast Marching)",
+              meta: "30 seconds",
+              howTo: "Drive knees up toward hip height with opposite arm swinging forward, staying light on your feet."
+            },
+            {
+              id: "wl-rl",
+              name: "Reverse Lunges",
+              meta: "8 reps per leg",
+              howTo: "Step one foot backward and lower both knees toward ~90 degrees with front knee tracking over mid-foot, then push back to start."
+            },
+            {
+              id: "wl-su2",
+              name: "Sit-Ups",
+              meta: "10–15 reps",
+              howTo: "Lie on your back with knees bent and feet anchored or flat; engage abs to lift shoulder blades and torso up without yanking your neck."
+            },
+            {
+              id: "wl-db",
+              name: "Dead Bugs or Bicycle Crunches",
+              meta: "10 reps per side",
+              howTo: "Keep lower back pressed gently against the floor; extend opposite arm and leg smoothly (Dead Bug) or rotate ribs toward opposite knee (Bicycle)."
+            },
+            {
+              id: "wl-mc",
+              name: "Mountain Climbers",
+              meta: "20 seconds (slow & controlled)",
+              howTo: "Start in a high plank with shoulders stacked over wrists and bring one knee forward at a time under your chest while keeping hips steady."
+            },
+            {
+              id: "wl-ws",
+              name: "Wall Sit",
+              meta: "20–30 seconds",
+              howTo: "Slide your back down a wall until thighs are parallel to the floor (or as low as comfortable), shins vertical, and weight evenly through feet."
+            }
+          ]
+        },
+        {
+          dayType: "Days 6 & 7 — Active Recovery",
+          note: "Pick one low-impact option to recharge.",
+          items: [
+            {
+              id: "wl-ar1",
+              name: "Brisk Walk Outside",
+              meta: "20–30 minutes",
+              howTo: "Walk at a comfortable, brisk pace swinging your arms naturally and breathing steadily."
+            },
+            {
+              id: "wl-ar2",
+              name: "Gentle Yoga or Full-Body Mobility",
+              meta: "15 minutes",
+              howTo: "Move slowly through gentle stretches and breathing poses without forcing any position."
+            },
+            {
+              id: "wl-ar3",
+              name: "Fun Active Hobby",
+              meta: "15–30 minutes",
+              howTo: "Enjoy dancing, shooting hoops, riding a bike, or another light active hobby you like."
+            }
+          ]
+        }
+      ];
+
+      const STRETCH_ITEMS = [
+        {
+          id: "st-1",
+          name: "Standing Quad Stretch",
+          meta: "20–30s per leg",
+          howTo: "Hold a wall or chair for balance, pull one heel gently toward your glutes, and keep knees close together with hips level."
+        },
+        {
+          id: "st-2",
+          name: "Seated or Standing Hamstring Stretch",
+          meta: "20–30s per leg",
+          howTo: "Extend one leg forward with heel lightly on the floor and hinge forward from the hips with a flat back until you feel a gentle stretch behind the thigh."
+        },
+        {
+          id: "st-3",
+          name: "Chest & Shoulder Opener",
+          meta: "20–30 seconds",
+          howTo: "Clasp hands behind your back or place forearms on a doorway, gently opening the chest and relaxing shoulders away from ears."
+        },
+        {
+          id: "st-4",
+          name: "Cat-Cow Spine Stretch",
+          meta: "6–8 slow breaths",
+          howTo: "On hands and knees, arch your back and lift chest/tailbone on an inhale, then round your spine toward the ceiling and tuck chin on an exhale."
+        }
+      ];
+
+      const POSTURE_ITEMS = [
+        {
+          id: "po-1",
+          name: "Bodyweight Sit-Ups (Controlled Tempo)",
+          meta: "10 reps",
+          howTo: "Curl up smoothly using abdominal control and lower back down slowly—avoiding rounding excessively at the top."
+        },
+        {
+          id: "po-2",
+          name: "Superman / Back Extension Hold",
+          meta: "3 x 15–20 seconds",
+          howTo: "Lie face down with arms extended forward; gently lift chest, arms, and thighs a few inches off the floor while keeping neck neutral."
+        },
+        {
+          id: "po-3",
+          name: "Scapular Squeezes",
+          meta: "12 reps (hold 2s)",
+          howTo: "Sit or stand tall with arms at sides; draw shoulder blades gently back and slightly down as if holding a pencil between them."
+        }
+      ];
+
+      function getTodayStr() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function getYesterdayStr() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function getDayOfYearIndex() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now - start;
+        const oneDay = 1000 * 60 * 60 * 24;
+        const mod7 = Math.floor(diff / oneDay) % 7;
+        if (mod7 === 0 || mod7 === 2 || mod7 === 4) return 0;
+        if (mod7 === 1 || mod7 === 3) return 1;
+        return 2;
+      }
+
+      function defaultState() {
+        return {
+          date: getTodayStr(),
+          streak: 0,
+          lastCompletedDate: "",
+          checkedIds: [],
+          plans: {
+            weightLoss: true,
+            stretches: false,
+            posture: false
+          }
+        };
+      }
+
+      function loadState() {
+        const today = getTodayStr();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+
+          const state = {
+            date: typeof parsed.date === "string" ? parsed.date : today,
+            streak: typeof parsed.streak === "number" ? parsed.streak : 0,
+            lastCompletedDate: typeof parsed.lastCompletedDate === "string" ? parsed.lastCompletedDate : "",
+            checkedIds: Array.isArray(parsed.checkedIds) ? parsed.checkedIds : [],
+            plans: {
+              weightLoss: parsed.plans && typeof parsed.plans.weightLoss === "boolean" ? parsed.plans.weightLoss : true,
+              stretches: parsed.plans && typeof parsed.plans.stretches === "boolean" ? parsed.plans.stretches : false,
+              posture: parsed.plans && typeof parsed.plans.posture === "boolean" ? parsed.plans.posture : false
+            }
+          };
+
+          if (state.date !== today) {
+            state.date = today;
+            state.checkedIds = [];
+          }
+          if (state.lastCompletedDate !== today && state.lastCompletedDate !== getYesterdayStr()) {
+            state.streak = 0;
+          }
+          return state;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      let state = loadState();
+
+      function buildSections() {
+        const sections = [
+          {
+            key: "warmup",
+            color: "",
+            title: "Warm-Up",
+            badge: "3–5 mins",
+            items: WARMUP_ITEMS
+          }
+        ];
+
+        if (state.plans.weightLoss) {
+          const cycle = WEIGHT_LOSS_CYCLES[getDayOfYearIndex()];
+          sections.push({
+            key: "weightLoss",
+            color: "blue",
+            title: `Weight Loss Cycle — ${cycle.dayType}`,
+            badge: cycle.note,
+            items: cycle.items
+          });
+        }
+
+        if (state.plans.stretches) {
+          sections.push({
+            key: "stretches",
+            color: "green",
+            title: "Daily Stretches",
+            badge: "Flexibility & Mobility",
+            items: STRETCH_ITEMS
+          });
+        }
+
+        if (state.plans.posture) {
+          sections.push({
+            key: "posture",
+            color: "purple",
+            title: "Core & Posture Bonus",
+            badge: "Alignment & Core",
+            items: POSTURE_ITEMS
+          });
+        }
+
+        sections.push({
+          key: "cooldown",
+          color: "",
+          title: "Cool-Down & Daily Habit",
+          badge: "Wrap-up",
+          items: COOLDOWN_ITEMS
+        });
+
+        return sections;
+      }
+
+      const streakDisplay = document.getElementById("streakDisplay");
+      const dateSubtitle = document.getElementById("dateSubtitle");
+      const checklistContainer = document.getElementById("checklistContainer");
+      const progressText = document.getElementById("progressText");
+      const progressFill = document.getElementById("progressFill");
+      const activePlanCountText = document.getElementById("activePlanCountText");
+      const resetChecklistBtn = document.getElementById("resetChecklistBtn");
+      const toggleCycleBtn = document.getElementById("toggleCycleBtn");
+      const cyclePreview = document.getElementById("cyclePreview");
+      const resetAllStorageBtn = document.getElementById("resetAllStorageBtn");
+
+      const planCheckboxes = {
+        weightLoss: document.getElementById("plan-weightLoss"),
+        stretches: document.getElementById("plan-stretches"),
+        posture: document.getElementById("plan-posture")
+      };
+
+      const planLabels = {
+        weightLoss: document.getElementById("label-weightLoss"),
+        stretches: document.getElementById("label-stretches"),
+        posture: document.getElementById("label-posture")
+      };
+
+      function syncStreakIfCompleted(doneCount, totalCount) {
+        const today = getTodayStr();
+        if (totalCount > 0 && doneCount === totalCount && state.lastCompletedDate !== today) {
+          state.streak = state.lastCompletedDate === getYesterdayStr() ? state.streak + 1 : 1;
+          state.lastCompletedDate = today;
+          saveState();
+        }
+      }
+
+      function render() {
+        const today = getTodayStr();
+        if (state.date !== today) {
+          state.date = today;
+          state.checkedIds = [];
+          saveState();
+        }
+
+        dateSubtitle.textContent = `Today: ${new Date().toLocaleDateString([], { weekday: "long", month: "short", day: "numeric", year: "numeric" })} • Auto-resets daily.`;
+
+        ["weightLoss", "stretches", "posture"].forEach((k) => {
+          planCheckboxes[k].checked = state.plans[k];
+          planLabels[k].classList.toggle("active", state.plans[k]);
+        });
+
+        const sections = buildSections();
+        const allItems = sections.flatMap((s) => s.items);
+        const validIds = new Set(allItems.map((i) => i.id));
+        state.checkedIds = state.checkedIds.filter((id) => validIds.has(id));
+
+        checklistContainer.innerHTML = "";
+        sections.forEach((sec) => {
+          const block = document.createElement("div");
+          block.className = `section-block ${sec.color}`.trim();
+
+          const header = document.createElement("div");
+          header.className = "section-header";
+
+          const h3 = document.createElement("h3");
+          h3.className = "section-title";
+          h3.textContent = sec.title;
+
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = sec.badge;
+
+          header.appendChild(h3);
+          header.appendChild(badge);
+          block.appendChild(header);
+
+          const ul = document.createElement("ul");
+          ul.className = "exercise-list";
+
+          sec.items.forEach((item) => {
+            const isChecked = state.checkedIds.includes(item.id);
+            const li = document.createElement("li");
+            li.className = `exercise-row ${isChecked ? "done" : ""}`.trim();
+
+            const checkLabel = document.createElement("label");
+            checkLabel.className = "exercise-check";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = isChecked;
+            cb.addEventListener("change", () => {
+              if (cb.checked) {
+                if (!state.checkedIds.includes(item.id)) state.checkedIds.push(item.id);
+              } else {
+                state.checkedIds = state.checkedIds.filter((x) => x !== item.id);
+              }
+              saveState();
+              render();
+            });
+
+            const textWrap = document.createElement("div");
+            const nameDiv = document.createElement("div");
+            nameDiv.className = "exercise-name";
+            nameDiv.textContent = item.name;
+
+            const metaDiv = document.createElement("div");
+            metaDiv.className = "exercise-meta";
+            metaDiv.textContent = item.meta;
+
+            textWrap.appendChild(nameDiv);
+            textWrap.appendChild(metaDiv);
+
+            checkLabel.appendChild(cb);
+            checkLabel.appendChild(textWrap);
+
+            const howToDiv = document.createElement("div");
+            howToDiv.className = "how-to";
+            howToDiv.innerHTML = `<strong>How to do it:</strong> ${item.howTo}`;
+
+            li.appendChild(checkLabel);
+            li.appendChild(howToDiv);
+            ul.appendChild(li);
+          });
+
+          block.appendChild(ul);
+          checklistContainer.appendChild(block);
+        });
+
+        const totalCount = allItems.length;
+        const doneCount = state.checkedIds.length;
+        syncStreakIfCompleted(doneCount, totalCount);
+
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+        const activeCount = ["weightLoss", "stretches", "posture"].filter((k) => state.plans[k]).length;
+
+        progressText.textContent = `${doneCount} of ${totalCount} items checked (${pct}%)`;
+        progressFill.style.width = `${pct}%`;
+        activePlanCountText.textContent = `${activeCount} plan${activeCount === 1 ? "" : "s"} active`;
+        streakDisplay.textContent = `${state.streak} ${state.streak === 1 ? "day" : "days"}`;
+      }
+
+      ["weightLoss", "stretches", "posture"].forEach((key) => {
+        planCheckboxes[key].addEventListener("change", () => {
+          state.plans[key] = planCheckboxes[key].checked;
+          saveState();
+          render();
+        });
+      });
+
+      resetChecklistBtn.addEventListener("click", () => {
+        state.checkedIds = [];
+        saveState();
+        render();
+      });
+
+      toggleCycleBtn.addEventListener("click", () => {
+        cyclePreview.classList.toggle("open");
+      });
+
+      let timerSeconds = 30;
+      let timerRemaining = 30;
+      let timerInterval = null;
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerStartPauseBtn = document.getElementById("timerStartPauseBtn");
+      const timerResetBtn = document.getElementById("timerResetBtn");
+
+      function formatSec(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function updateTimerDisplay() {
+        timerDisplay.textContent = formatSec(timerRemaining);
+      }
+
+      function stopTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerStartPauseBtn.textContent = "Start";
+      }
+
+      document.querySelectorAll(".timer-preset").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopTimer();
+          timerSeconds = Number(btn.getAttribute("data-sec")) || 30;
+          timerRemaining = timerSeconds;
+          updateTimerDisplay();
+        });
+      });
+
+      timerStartPauseBtn.addEventListener("click", () => {
+        if (timerInterval) {
+          stopTimer();
+          return;
+        }
+        if (timerRemaining <= 0) timerRemaining = timerSeconds;
+        timerStartPauseBtn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          timerRemaining -= 1;
+          updateTimerDisplay();
+          if (timerRemaining <= 0) {
+            stopTimer();
+            timerRemaining = 0;
+            updateTimerDisplay();
+          }
+        }, 1000);
+      });
+
+      timerResetBtn.addEventListener("click", () => {
+        stopTimer();
+        timerRemaining = timerSeconds;
+        updateTimerDisplay();
+      });
+
+      resetAllStorageBtn.addEventListener("click", () => {
+        stopTimer();
+        timerSeconds = 30;
+        timerRemaining = 30;
+        updateTimerDisplay();
+        state = defaultState();
+        saveState();
+        render();
+      });
+
+      updateTimerDisplay();
+      render();
+    })();
+  </script>
+</body>
+</html>
