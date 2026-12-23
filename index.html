@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Points Arcade & Rewards Hub</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #162032;
+      --muted: #5b687d;
+      --border: #dce3ee;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --shadow: 0 8px 24px rgba(22, 32, 50, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .wallet-box {
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px 18px;
+      text-align: right;
+      min-width: 190px;
+    }
+
+    .wallet-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .wallet-points {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .wallet-controls {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: #6d28d9;
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: #f8fafc;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .card p.desc {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Spin Wheel */
+    .wheel-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: grid;
+      place-items: center;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid var(--rose);
+      z-index: 3;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    }
+
+    .wheel {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 6px solid var(--text);
+      background: conic-gradient(
+        #2563eb 0deg 60deg,
+        #16a34a 60deg 120deg,
+        #7c3aed 120deg 180deg,
+        #d97706 180deg 240deg,
+        #0891b2 240deg 300deg,
+        #e11d48 300deg 360deg
+      );
+      transition: transform 3.2s cubic-bezier(0.17, 0.89, 0.24, 1);
+      position: relative;
+    }
+
+    .wheel-hub {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--text);
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.75rem;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      min-height: 32px;
+    }
+
+    /* Focus / Reflex Challenge */
+    .game-pad {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .target-btn {
+      width: 100%;
+      min-height: 110px;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      background: #e2e8f0;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+    }
+
+    .target-btn.ready {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .target-btn.waiting {
+      background: var(--amber-soft);
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    /* Rewards Shop */
+    .rewards-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .reward-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .reward-cost {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+
+    .reward-title {
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .reward-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Ledger */
+    .ledger {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .ledger li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #eef2f6;
+      font-size: 0.9rem;
+    }
+
+    .ledger li:last-child {
+      border-bottom: none;
+    }
+
+    .delta-pos {
+      color: var(--green);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .delta-neg {
+      color: var(--rose);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .muted-small {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .wallet-box {
+        text-align: left;
+      }
+      .wallet-controls {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Points Arcade & Rewards Hub</h1>
+        <p class="subtitle">Log your daily 10-point workout habit, play a quick points mini-game, or spend points on rewards.</p>
+      </div>
+      <div class="wallet-box">
+        <div class="wallet-label">Current Points</div>
+        <div id="pointsDisplay" class="wallet-points">0 pts</div>
+        <div class="wallet-controls">
+          <button id="claim10Btn" class="btn-success btn-sm" type="button">+10 Daily Workout</button>
+          <button id="resetAllBtn" class="btn-ghost btn-sm" type="button">Reset Data</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <!-- Spin Wheel -->
+      <section class="card">
+        <h2>Daily Bonus Spin Wheel</h2>
+        <p class="desc">Costs <strong>10 pts</strong> per spin and can award anywhere from <strong>5 to 30 pts</strong> (1 spin per day).</p>
+        <div class="wheel-area">
+          <div class="wheel-stage">
+            <div class="pointer" aria-hidden="true"></div>
+            <div id="wheel" class="wheel" aria-hidden="true"></div>
+            <div class="wheel-hub">SPIN</div>
+          </div>
+          <div id="wheelStatus" class="status-pill">Ready for today's spin!</div>
+          <button id="spinBtn" class="btn-primary" type="button">Spin Wheel (10 pts)</button>
+        </div>
+      </section>
+
+      <!-- Reflex / Focus Challenge -->
+      <section class="card">
+        <h2>Quick Focus Challenge (+5 pts)</h2>
+        <p class="desc">Wait for the box to turn <strong>green</strong>, then tap as fast as you can. Under 450 ms wins <strong>+5 pts</strong> (up to 3 wins/day).</p>
+        <div class="game-pad">
+          <button id="reflexBtn" class="target-btn" type="button">
+            Click "Start Round" Below to Begin
+          </button>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <button id="startRoundBtn" class="btn-purple" type="button">Start Round</button>
+          <span id="reflexInfo" class="muted-small">Wins today: 0 / 3</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Rewards Shop -->
+    <section class="card" style="margin-bottom: 20px;">
+      <h2>Rewards Shop</h2>
+      <p class="desc">Cash in your points for fun, healthy, or non-food rewards (check in with a parent or guardian for any purchase or schedule swap).</p>
+      <div id="rewardsGrid" class="rewards-list"></div>
+    </section>
+
+    <!-- Points Activity Log -->
+    <section class="card">
+      <h2>Points Log</h2>
+      <p class="desc">Your recent point earnings and redemptions saved on this device.</p>
+      <ul id="ledgerList" class="ledger"></ul>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "workout_points_arcade_v1";
+
+      const REWARDS = [
+        {
+          id: "playlist",
+          title: "Evening Playlist or Show Pick",
+          cost: 30,
+          note: "Pick the music or family show/movie for the evening."
+        },
+        {
+          id: "active-swap",
+          title: "Fun Active Hobby Swap",
+          cost: 50,
+          note: "Trade a routine day for dancing, hoops, bike ride, or walk."
+        },
+        {
+          id: "rest-pass",
+          title: "Rest & Recharge Pass",
+          cost: 70,
+          note: "Take an extra rest day or enjoy a favorite healthy snack/smoothie."
+        },
+        {
+          id: "gear-treat",
+          title: "Gear or Book Reward",
+          cost: 150,
+          note: "Plan a small non-food reward (like socks, water bottle, or book) with an adult."
+        }
+      ];
+
+      // 6 slices of 60deg each (0..60, 60..120, ..., 300..360)
+      const WHEEL_SLICES = [
+        { label: "15 pts", points: 15, centerDeg: 30 },
+        { label: "5 pts", points: 5, centerDeg: 90 },
+        { label: "25 pts", points: 25, centerDeg: 150 },
+        { label: "10 pts", points: 10, centerDeg: 210 },
+        { label: "20 pts", points: 20, centerDeg: 270 },
+        { label: "30 pts", points: 30, centerDeg: 330 }
+      ];
+
+      function getTodayStr() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function defaultState() {
+        return {
+          points: 10,
+          lastSpinDate: "",
+          reflexDate: getTodayStr(),
+          reflexWinsToday: 0,
+          history: [
+            {
+              id: Date.now(),
+              label: "Starter welcome bonus",
+              delta: 10,
+              time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+          const state = {
+            points: typeof parsed.points === "number" ? parsed.points : base.points,
+            lastSpinDate: typeof parsed.lastSpinDate === "string" ? parsed.lastSpinDate : "",
+            reflexDate: typeof parsed.reflexDate === "string" ? parsed.reflexDate : getTodayStr(),
+            reflexWinsToday: typeof parsed.reflexWinsToday === "number" ? parsed.reflexWinsToday : 0,
+            history: Array.isArray(parsed.history) ? parsed.history.slice(0, 40) : base.history
+          };
+          if (state.reflexDate !== getTodayStr()) {
+            state.reflexDate = getTodayStr();
+            state.reflexWinsToday = 0;
+          }
+          return state;
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota/privacy mode errors
+        }
+      }
+
+      let state = loadState();
+      let wheelRotation = 0;
+      let isSpinning = false;
+
+      // Reflex game state
+      let reflexPhase = "idle"; // "idle" | "waiting" | "ready"
+      let waitTimer = null;
+      let readyTimestamp = 0;
+
+      const pointsDisplay = document.getElementById("pointsDisplay");
+      const claim10Btn = document.getElementById("claim10Btn");
+      const resetAllBtn = document.getElementById("resetAllBtn");
+      const wheelEl = document.getElementById("wheel");
+      const wheelStatus = document.getElementById("wheelStatus");
+      const spinBtn = document.getElementById("spinBtn");
+      const reflexBtn = document.getElementById("reflexBtn");
+      const startRoundBtn = document.getElementById("startRoundBtn");
+      const reflexInfo = document.getElementById("reflexInfo");
+      const rewardsGrid = document.getElementById("rewardsGrid");
+      const ledgerList = document.getElementById("ledgerList");
+
+      function addLog(label, delta) {
+        state.history.unshift({
+          id: Date.now() + Math.random(),
+          label,
+          delta,
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        });
+        state.history = state.history.slice(0, 40);
+      }
+
+      function renderAll() {
+        if (state.reflexDate !== getTodayStr()) {
+          state.reflexDate = getTodayStr();
+          state.reflexWinsToday = 0;
+        }
+
+        pointsDisplay.textContent = `${state.points} pts`;
+
+        const spunToday = state.lastSpinDate === getTodayStr();
+        spinBtn.disabled = isSpinning || spunToday || state.points < 10;
+        if (spunToday) {
+          wheelStatus.textContent = "You already spun today. Come back tomorrow!";
+        } else if (state.points < 10) {
+          wheelStatus.textContent = "Need at least 10 pts to spin.";
+        } else if (!isSpinning) {
+          wheelStatus.textContent = "Ready for today's spin!";
+        }
+
+        reflexInfo.textContent = `Wins today: ${state.reflexWinsToday} / 3`;
+
+        // Rewards
+        rewardsGrid.innerHTML = "";
+        REWARDS.forEach((reward) => {
+          const card = document.createElement("div");
+          card.className = "reward-item";
+
+          const top = document.createElement("div");
+          const costBadge = document.createElement("span");
+          costBadge.className = "reward-cost";
+          costBadge.textContent = `${reward.cost} pts`;
+
+          const title = document.createElement("div");
+          title.className = "reward-title";
+          title.textContent = reward.title;
+
+          const note = document.createElement("p");
+          note.className = "reward-note";
+          note.textContent = reward.note;
+
+          top.appendChild(costBadge);
+          top.appendChild(title);
+          top.appendChild(note);
+
+          const btn = document.createElement("button");
+          btn.className = "btn-primary btn-sm";
+          btn.type = "button";
+          btn.textContent = state.points >= reward.cost ? "Redeem Reward" : `Need ${reward.cost - state.points} more pts`;
+          btn.disabled = state.points < reward.cost || isSpinning;
+          btn.addEventListener("click", () => {
+            if (state.points < reward.cost) return;
+            state.points -= reward.cost;
+            addLog(`Redeemed: ${reward.title}`, -reward.cost);
+            saveState();
+            renderAll();
+          });
+
+          card.appendChild(top);
+          card.appendChild(btn);
+          rewardsGrid.appendChild(card);
+        });
+
+        // Ledger
+        ledgerList.innerHTML = "";
+        if (state.history.length === 0) {
+          const empty = document.createElement("li");
+          empty.innerHTML = `<span class="muted-small">No activity yet.</span><span></span>`;
+          ledgerList.appendChild(empty);
+        } else {
+          state.history.forEach((entry) => {
+            const li = document.createElement("li");
+            const left = document.createElement("div");
+            const labelSpan = document.createElement("div");
+            labelSpan.textContent = entry.label;
+            const timeSpan = document.createElement("div");
+            timeSpan.className = "muted-small";
+            timeSpan.textContent = entry.time;
+            left.appendChild(labelSpan);
+            left.appendChild(timeSpan);
+
+            const right = document.createElement("span");
+            const isPos = entry.delta >= 0;
+            right.className = isPos ? "delta-pos" : "delta-neg";
+            right.textContent = `${isPos ? "+" : ""}${entry.delta} pts`;
+
+            li.appendChild(left);
+            li.appendChild(right);
+            ledgerList.appendChild(li);
+          });
+        }
+      }
+
+      claim10Btn.addEventListener("click", () => {
+        state.points += 10;
+        addLog("Daily workout checklist completed", 10);
+        saveState();
+        renderAll();
+      });
+
+      resetAllBtn.addEventListener("click", () => {
+        clearTimeout(waitTimer);
+        reflexPhase = "idle";
+        reflexBtn.className = "target-btn";
+        reflexBtn.textContent = 'Click "Start Round" Below to Begin';
+        state = defaultState();
+        saveState();
+        renderAll();
+      });
+
+      spinBtn.addEventListener("click", () => {
+        const today = getTodayStr();
+        if (isSpinning || state.lastSpinDate === today || state.points < 10) return;
+
+        isSpinning = true;
+        state.points -= 10;
+        state.lastSpinDate = today;
+        addLog("Spin Wheel entry", -10);
+        saveState();
+        renderAll();
+
+        const sliceIndex = Math.floor(Math.random() * WHEEL_SLICES.length);
+        const chosen = WHEEL_SLICES[sliceIndex];
+
+        // Pointer is at top (0deg). Rotating wheel clockwise by `targetAngle` puts `centerDeg` at top:
+        // (centerDeg + finalAngle) % 360 === 0 => finalAngle = (360 - centerDeg) % 360
+        const currentMod = ((wheelRotation % 360) + 360) % 360;
+        const desiredMod = (360 - chosen.centerDeg) % 360;
+        let deltaDeg = desiredMod - currentMod;
+        if (deltaDeg < 0) deltaDeg += 360;
+        wheelRotation += 360 * 5 + deltaDeg;
+        wheelEl.style.transform = `rotate(${wheelRotation}deg)`;
+        wheelStatus.textContent = "Spinning...";
+
+        setTimeout(() => {
+          state.points += chosen.points;
+          addLog(`Spin Wheel win (${chosen.label})`, chosen.points);
+          saveState();
+          isSpinning = false;
+          wheelStatus.textContent = `You won +${chosen.points} pts!`;
+          renderAll();
+        }, 3250);
+      });
+
+      startRoundBtn.addEventListener("click", () => {
+        clearTimeout(waitTimer);
+        if (state.reflexDate !== getTodayStr()) {
+          state.reflexDate = getTodayStr();
+          state.reflexWinsToday = 0;
+        }
+        if (state.reflexWinsToday >= 3) {
+          reflexBtn.className = "target-btn";
+          reflexBtn.textContent = "Daily cap reached (3/3 wins today). Come back tomorrow!";
+          return;
+        }
+
+        reflexPhase = "waiting";
+        reflexBtn.className = "target-btn waiting";
+        reflexBtn.textContent = "Wait for GREEN... don't tap yet!";
+
+        const delay = 1100 + Math.floor(Math.random() * 1900);
+        waitTimer = setTimeout(() => {
+          reflexPhase = "ready";
+          readyTimestamp = performance.now();
+          reflexBtn.className = "target-btn ready";
+          reflexBtn.textContent = "GREEN! TAP NOW!";
+        }, delay);
+      });
+
+      reflexBtn.addEventListener("click", () => {
+        if (reflexPhase === "waiting") {
+          clearTimeout(waitTimer);
+          reflexPhase = "idle";
+          reflexBtn.className = "target-btn";
+          reflexBtn.textContent = "Too early! Click Start Round to try again.";
+        } else if (reflexPhase === "ready") {
+          const reactionMs = Math.round(performance.now() - readyTimestamp);
+          reflexPhase = "idle";
+          reflexBtn.className = "target-btn";
+
+          if (reactionMs <= 450 && state.reflexWinsToday < 3) {
+            state.reflexWinsToday += 1;
+            state.points += 5;
+            addLog(`Focus Challenge (${reactionMs} ms)`, 5);
+            saveState();
+            reflexBtn.textContent = `${reactionMs} ms — Nice! You earned +5 pts!`;
+          } else {
+            reflexBtn.textContent = `${reactionMs} ms — Goal is 450 ms or faster. Try another round!`;
+          }
+          renderAll();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
